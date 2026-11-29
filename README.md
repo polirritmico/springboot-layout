@@ -1,5 +1,9 @@
 # 🚀 Spring Boot Microservice Layout
 
+> [!NOTE]
+>
+> Deploy scripts and instructions inside the `orchestrator` directory.
+
 ## Description
 
 This repository provides a configuration layout for each microservice of the
