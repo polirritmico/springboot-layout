@@ -39,6 +39,7 @@ help:
 	@echo "  stop      : Stops active containers without wiping data"
 	@echo "  clean     : Teardown. Stops containers, wipes volumes, and init scripts"
 	@echo "  clean-full: Deep teardown. Also wipes cloned repositories"
+	@echo "  update    : git pull on each repository"
 	@echo "  setup     : Prepares the workspace (clones repos and builds init.sql)"
 	@echo "  build     : Compiles docker images for all services (runs setup automatically)"
 	@echo "  clone     : Clones all required service repositories"
@@ -70,6 +71,13 @@ clone:
 			git clone $$url $$dir; \
 		fi; \
 		rm -rf $$dir/src/test; \
+	done
+
+update:
+	@for url in $(API_REPO_URLS); do \
+		dir=$$(basename $$url); \
+		echo "Updating $$dir..."; \
+		git -C $$dir pull; \
 	done
 
 db-init:

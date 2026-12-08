@@ -174,6 +174,7 @@ También, se puede revisar la base de datos a través del contenedor de
   scripts de inicialización
 - `make clean-full`: Limpieza profunda. También elimina los repositorios
   clonados
+- `make update`: Actualiza los repositorios con git pull
 - `make setup`: Prepara el espacio de trabajo (clona repos y genera el
   `init.sql`)
 - `make build`: Compila las imágenes Docker de todos los servicios (ejecuta
